@@ -41,8 +41,8 @@ class AtombergConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["base"] = "cannot_connect"
         return self.async_show_form(step_id="user", data_schema=vol.Schema({
             vol.Required("username"): str,
-            vol.Optional("remember_password", default=False): bool,
             vol.Required("password"): selector.TextSelector(selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)),
+            vol.Optional("remember_password", default=False): bool,
         }), errors=errors)
 
     async def async_step_reauth(self, entry_data):
@@ -83,6 +83,6 @@ class AtombergOptionsFlow(config_entries.OptionsFlow):
                             ("username", "access_token", "refresh_token", "id_token")}
                 return self.async_create_entry(title="", data={})
         return self.async_show_form(step_id="init", data_schema=vol.Schema({
-            vol.Optional("remember_password", default=entry.data.get("remember_password", False)): bool,
             vol.Optional("password"): selector.TextSelector(selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)),
+            vol.Optional("remember_password", default=entry.data.get("remember_password", False)): bool,
         }), errors=errors)
